@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Werewolf - Trust No One. Survive The Night. The ultimate social deduction game of deception, strategy and survival.">
+    <meta name="theme-color" content="#09090D">
+    <title>Werewolf - Trust No One. Survive The Night.</title>
+    <script>
+        // Apply saved theme & language before first paint to avoid flashes.
+        (function () {
+            try {
+                var root = document.documentElement;
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+                var lang = localStorage.getItem('lang');
+                if (lang === 'ar' || lang === 'en') {
+                    root.setAttribute('lang', lang);
+                    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                }
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta && theme === 'light') meta.setAttribute('content', '#F5F5F5');
+            } catch (e) { /* storage unavailable */ }
+        })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐺%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261230c">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a class="skip-link" href="#main" data-i18n="skip_to_content">Skip to content</a>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+    <!-- Background Elements -->
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="forest-bg" aria-hidden="true"></div>
+    <div class="fog-layer" id="fogLayer" aria-hidden="true"></div>
+    <div class="particles-container" id="particles" aria-hidden="true"></div>
+
+    <!-- Full Moon -->
+    <div class="full-moon" id="moon" aria-hidden="true"></div>
+    <div class="moon-glow" aria-hidden="true"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" aria-label="Werewolf home">
+                <span class="logo-text">WEREWOLF</span>
+                <span class="logo-slash" aria-hidden="true">/</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" data-i18n="nav_home">Home</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#roles" data-i18n="nav_roles">Roles</a></li>
+                <li><a href="#rules" data-i18n="nav_rules">Rules</a></li>
+                <li><a href="#stats" data-i18n="nav_stats">Stats</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="sound-btn" id="soundToggle" type="button" aria-label="Toggle sound effects" title="Toggle sound effects">
+                    <span class="icon-sound-on" aria-hidden="true">🔊</span>
+                    <span class="icon-sound-off" aria-hidden="true">🔇</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+                    <span class="sun-icon" aria-hidden="true">☀️</span>
+                    <span class="moon-icon" aria-hidden="true">🌙</span>
+                </button>
+                <button class="lang-toggle" id="langToggle" type="button" lang="ar" aria-label="Switch language to Arabic">العربية</button>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+        <a href="#hero" class="mobile-link" data-i18n="nav_home">Home</a>
+        <a href="#about" class="mobile-link" data-i18n="nav_about">About</a>
+        <a href="#roles" class="mobile-link" data-i18n="nav_roles">Roles</a>
+        <a href="#rules" class="mobile-link" data-i18n="nav_rules">Rules</a>
+        <a href="#stats" class="mobile-link" data-i18n="nav_stats">Stats</a>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-main" data-i18n="hero_title">WEREWOLF</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero_tagline">Trust No One. Survive The Night.</p>
+
+                <div class="hero-buttons">
+                    <a href="#roles" class="btn btn-primary">
+                        <span class="btn-icon" aria-hidden="true">🎭</span>
+                        <span data-i18n="cta_roles">Explore Roles</span>
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <span class="btn-icon" aria-hidden="true">📖</span>
+                        <span data-i18n="cta_about">Discover The Game</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-decorations" aria-hidden="true">
+                <div class="wolf-eye-left glow-pulse"></div>
+                <div class="wolf-eye-right glow-pulse"></div>
+            </div>
+
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+                <span class="mouse"><span class="wheel"></span></span>
+            </a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section reveal">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-decoration" aria-hidden="true">🌙</span>
+                    <span data-i18n="section_about">The Game</span>
+                    <span class="title-decoration" aria-hidden="true">💀</span>
+                </h2>
+
+                <div class="about-content">
+                    <div class="about-card about-intro">
+                        <div class="card-icon" aria-hidden="true">❓</div>
+                        <h3 data-i18n="about_title_werewolf">What is Werewolf?</h3>
+                        <p data-i18n="about_desc_werewolf">A thrilling social deduction game where villagers must identify and eliminate werewolves through night and day phases. Trust is your most valuable asset, but paranoia is your greatest enemy.</p>
+                    </div>
+
+                    <div class="about-card about-work">
+                        <div class="card-icon" aria-hidden="true">⚙️</div>
+                        <h3 data-i18n="about_title_work">How Does It Work?</h3>
+                        <p data-i18n="about_desc_work">During the day, villagers discuss and vote to eliminate suspected werewolves. At night, werewolves hunt while villagers use their special abilities. The tension builds with each elimination.</p>
+                    </div>
+
+                    <div class="about-card about-villagers">
+                        <div class="card-icon" aria-hidden="true">🛡️</div>
+                        <h3 data-i18n="about_title_villagers">Villagers Win By</h3>
+                        <p data-i18n="about_desc_villagers">Killing all werewolves through strategic voting, protecting your team with special abilities, and uncovering the hidden threats before they destroy you from within.</p>
+                    </div>
+
+                    <div class="about-card about-werewolves">
+                        <div class="card-icon" aria-hidden="true">🐺</div>
+                        <h3 data-i18n="about_title_werewolves">Werewolves Win By</h3>
+                        <p data-i18n="about_desc_werewolves">Eliminating all villagers or achieving a perfect kill at dawn. Work together in secret, coordinate your attacks, and blend in with the unsuspecting villagers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roles Section -->
+        <section id="roles" class="roles-section reveal">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-decoration" aria-hidden="true">🎭</span>
+                    <span data-i18n="section_roles">The Characters</span>
+                    <span class="title-decoration" aria-hidden="true">💫</span>
+                </h2>
+
+                <!-- Filter Controls -->
+                <div class="roles-controls">
+                    <div class="filter-group" role="group" aria-labelledby="factionLabel">
+                        <span class="filter-label" id="factionLabel" data-i18n="faction_label">Faction:</span>
+                        <button class="filter-btn active" data-category="all" type="button" aria-pressed="true" data-i18n="faction_all">All</button>
+                        <button class="filter-btn" data-category="villager" type="button" aria-pressed="false" data-i18n="faction_villager">Villagers</button>
+                        <button class="filter-btn" data-category="specialist" type="button" aria-pressed="false" data-i18n="faction_specialist">Specialists</button>
+                        <button class="filter-btn" data-category="werewolf" type="button" aria-pressed="false" data-i18n="faction_werewolf">Werewolves</button>
+                        <button class="filter-btn" data-category="covenant" type="button" aria-pressed="false" data-i18n="faction_covenant">Covenants</button>
+                    </div>
+
+                    <div class="search-group">
+                        <label for="roleSearch" data-i18n="search_label">Find:</label>
+                        <input type="text" id="roleSearch" placeholder="Find a role..." data-i18n="search_placeholder" autocomplete="off" spellcheck="false" aria-controls="rolesGrid">
+                    </div>
+
+                    <div class="roles-counter" aria-live="polite">
+                        <span data-i18n="showing_roles">Showing:</span>
+                        <span id="roleCount">0</span>/<span id="totalRoles">19</span>
+                        <span data-i18n="roles_word">roles</span>
+                    </div>
+                </div>
+
+                <div class="filter-select-wrapper">
+                    <label for="roleFilter" data-i18n="filter_by">Filter by:</label>
+                    <select id="roleFilter">
+                        <option value="all" selected data-i18n="option_all">All Roles</option>
+                        <option value="villager" data-i18n="faction_villager">Villagers</option>
+                        <option value="specialist" data-i18n="faction_specialist">Specialists</option>
+                        <option value="werewolf" data-i18n="faction_werewolf">Werewolves</option>
+                        <option value="covenant" data-i18n="faction_covenant">Covenants</option>
+                    </select>
+                </div>
+
+                <!-- Random Role Button -->
+                <button class="btn btn-random" id="randomRoleBtn" type="button">
+                    <span class="btn-icon" aria-hidden="true">🎲</span>
+                    <span data-i18n="random">Generate Random Role</span>
+                </button>
+
+                <!-- Roles Grid -->
+                <div class="roles-grid" id="rolesGrid">
+                    <!-- Cards are generated by JavaScript -->
+                </div>
+
+                <p class="no-results" id="noResults" data-i18n="no_results" hidden>No roles match your search.</p>
+                <noscript>
+                    <p class="no-results">Please enable JavaScript to browse all roles.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- Rules Section -->
+        <section id="rules" class="rules-section reveal">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-decoration" aria-hidden="true">⏱️</span>
+                    <span data-i18n="section_rules">Game Rules</span>
+                    <span class="title-decoration" aria-hidden="true">📜</span>
+                </h2>
+
+                <div class="rules-container">
+                    <div class="rule-card rule-day">
+                        <div class="rule-icon day-icon" aria-hidden="true"></div>
+                        <div class="rule-content">
+                            <h3 data-i18n="rule_day">Day Phase</h3>
+                            <p data-i18n="rule_day_desc">Villagers wake up to discuss the night's events, share information, and vote on which player to eliminate. Use your abilities wisely to gather intelligence.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card rule-night">
+                        <div class="rule-icon night-icon" aria-hidden="true"></div>
+                        <div class="rule-content">
+                            <h3 data-i18n="rule_night">Night Phase</h3>
+                            <p data-i18n="rule_night_desc">The moon rises and werewolves emerge to hunt. Villagers activate their special abilities - Seers can investigate, Doctors save victims, Witches brew potions, and more!</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card rule-voting">
+                        <div class="rule-icon vote-icon" aria-hidden="true"></div>
+                        <div class="rule-content">
+                            <h3 data-i18n="rule_voting">Voting</h3>
+                            <p data-i18n="rule_voting_desc">During the day, all players debate and vote to eliminate one player. The game ends when a team is completely eliminated or when conditions are met.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card rule-elimination">
+                        <div class="rule-icon elim-icon" aria-hidden="true"></div>
+                        <div class="rule-content">
+                            <h3 data-i18n="rule_elimination">Elimination</h3>
+                            <p data-i18n="rule_elimination_desc">The voted player is eliminated. Werewolves are immediately revealed at elimination to see their true nature.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card rule-win">
+                        <div class="rule-icon win-icon" aria-hidden="true"></div>
+                        <div class="rule-content">
+                            <h3 data-i18n="rule_win">Winning Conditions</h3>
+                            <p data-i18n="rule_win_desc"><strong>Villagers:</strong> All werewolves eliminated. <strong>Werewolves:</strong> Villagers outnumbered or perfect kill at dawn. <strong>Neutral Roles:</strong> Each has specific win conditions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="stats-section reveal">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-decoration" aria-hidden="true">📊</span>
+                    <span data-i18n="section_stats">Game Statistics</span>
+                    <span class="title-decoration" aria-hidden="true">⭐</span>
+                </h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-roles">
+                        <div class="stat-icon" aria-hidden="true">🎭</div>
+                        <div class="stat-number" data-target="19">0</div>
+                        <div class="stat-label" data-i18n="stat_roles">Unique Roles</div>
+                    </div>
+
+                    <div class="stat-card stat-teams">
+                        <div class="stat-icon" aria-hidden="true">👥</div>
+                        <div class="stat-number" data-target="3">0</div>
+                        <div class="stat-label" data-i18n="stat_teams">Teams</div>
+                    </div>
+
+                    <div class="stat-card stat-phases">
+                        <div class="stat-icon" aria-hidden="true">⏱️</div>
+                        <div class="stat-number" data-target="2">0</div>
+                        <div class="stat-label" data-i18n="stat_phases">Game Phases</div>
+                    </div>
+
+                    <div class="stat-card stat-players">
+                        <div class="stat-icon" aria-hidden="true">👤</div>
+                        <div class="stat-number" data-target="8">0</div>
+                        <div class="stat-label" data-i18n="stat_players">Min Players</div>
+                    </div>
+
+                    <div class="stat-card stat-ideal">
+                        <div class="stat-icon" aria-hidden="true">🎯</div>
+                        <div class="stat-number" data-target="12">0</div>
+                        <div class="stat-label" data-i18n="stat_ideal">Ideal Players</div>
+                    </div>
+
+                    <div class="stat-card stat-night">
+                        <div class="stat-icon" aria-hidden="true">🌙</div>
+                        <div class="stat-number" data-target="12">0</div>
+                        <div class="stat-label" data-i18n="stat_night">Night Actions</div>
+                    </div>
+                </div>
+
+                <div class="stats-info">
+                    <p data-i18n="stats_info">Each role brings unique abilities that can turn the tide of battle. Study them carefully!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 data-i18n="footer_brand">WEREWOLF</h3>
+                    <p data-i18n="footer_tag">The ultimate social deduction experience.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer_nav">Navigation</h4>
+                    <ul>
+                        <li><a href="#hero" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#about" data-i18n="nav_about">About</a></li>
+                        <li><a href="#roles" data-i18n="nav_roles">Roles</a></li>
+                        <li><a href="#rules" data-i18n="nav_rules">Rules</a></li>
+                        <li><a href="#stats" data-i18n="nav_stats">Stats</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-about">
+                    <h4 data-i18n="footer_about">About Werewolf</h4>
+                    <p data-i18n="footer_about_text">A timeless game of deception, strategy, and survival. Can you identify the impostors among your fellow players?</p>
+                </div>
+
+                <div class="footer-social">
+                    <button type="button" class="social-link" aria-label="Twitter"><span aria-hidden="true">𝕏</span></button>
+                    <button type="button" class="social-link" aria-label="Instagram"><span aria-hidden="true">📷</span></button>
+                    <button type="button" class="social-link" aria-label="Discord"><span aria-hidden="true">💬</span></button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer_copy">&copy; 2026 Werewolf Game. All rights reserved.</p>
+                <p data-i18n="footer_made">Created with passion for fantasy gaming enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="backtop-btn" id="backTop" type="button" aria-label="Back to top">
+        <span aria-hidden="true">↑</span>
+    </button>
+
+    <!-- Role Detail Modal -->
+    <div class="modal-overlay" id="roleModal" aria-hidden="true" inert>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalRoleName" aria-describedby="modalRoleDesc">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close role details">×</button>
+            <div class="modal-inner">
+                <div class="modal-role-image" id="modalRoleImage" aria-hidden="true"></div>
+                <div class="modal-role-info">
+                    <h2 class="modal-role-title" id="modalRoleName">Villager</h2>
+                    <span class="modal-team-badge villager" id="modalTeamBadge">Villager</span>
+                    <h3 class="modal-ability-title" id="modalAbilityTitle" data-i18n="abilities">Abilities</h3>
+                    <div class="modal-ability-description" id="modalRoleDesc">A peaceful villager who wants to build a thriving community.</div>
+
+                    <div class="modal-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon" aria-hidden="true">🎯</span>
+                            <span class="stat-text" data-i18n="win_condition_label">Win Condition:</span>
+                            <span class="stat-value" id="modalWinCond">Defeat the werewolves</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon" aria-hidden="true">📊</span>
+                            <span class="stat-text" data-i18n="difficulty_label">Difficulty:</span>
+                            <span class="stat-value" id="modalDifficulty">1 / 5</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-details" id="modalRoleDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20261230c"></script>
+</body>
+</html>
